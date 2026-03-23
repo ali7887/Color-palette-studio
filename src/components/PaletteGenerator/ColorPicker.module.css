@@ -1,0 +1,155 @@
+.colorPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: hsl(0, 0%, 98%);
+  border-radius: 0.75rem;
+  border: 1px solid hsl(0, 0%, 90%);
+}
+
+/* Preview Section */
+.preview {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.previewSwatch {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.5rem;
+  border: 2px solid hsl(0, 0%, 85%);
+  box-shadow: 0 0.25rem 0.5rem hsla(0, 0%, 0%, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.previewSwatch:hover {
+  transform: scale(1.05);
+}
+
+.previewInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.hexInput {
+  font-family: 'Courier New', monospace;
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid hsl(0, 0%, 85%);
+  border-radius: 0.375rem;
+  background: hsl(0, 0%, 100%);
+  color: hsl(0, 0%, 20%);
+  transition: border-color 0.2s ease;
+}
+
+.hexInput:focus {
+  outline: none;
+  border-color: hsl(220, 80%, 50%);
+  box-shadow: 0 0 0 0.1875rem hsla(220, 80%, 50%, 0.1);
+}
+
+.hslDisplay {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  color: hsl(0, 0%, 50%);
+}
+
+/* Sliders Section */
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sliderGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sliderGroup label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(0, 0%, 30%);
+}
+
+.sliderLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sliderValue {
+  font-family: 'Courier New', monospace;
+  color: hsl(0, 0%, 50%);
+}
+
+/* Slider Styling */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.slider:hover {
+  opacity: 0.9;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 70%);
+  cursor: pointer;
+  box-shadow: 0 0.125rem 0.25rem hsla(0, 0%, 0%, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  border-color: hsl(220, 80%, 50%);
+}
+
+.slider::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: hsl(0, 0%, 100%);
+  border: 2px solid hsl(0, 0%, 70%);
+  cursor: pointer;
+  box-shadow: 0 0.125rem 0.25rem hsla(0, 0%, 0%, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  border-color: hsl(220, 80%, 50%);
+}
+
+/* Hue Slider با gradient رنگین‌کمان */
+.sliderHue {
+  background: linear-gradient(to right,
+    hsl(0, 100%, 50%),
+    hsl(60, 100%, 50%),
+    hsl(120, 100%, 50%),
+    hsl(180, 100%, 50%),
+    hsl(240, 100%, 50%),
+    hsl(300, 100%, 50%),
+    hsl(360, 100%, 50%)
+  );
+}
