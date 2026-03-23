@@ -1,12 +1,316 @@
-.placeholder {
+/* ── Layout اصلی صفحه ─────────────────────────────────────────────────────── */
+
+.page {
+  display: grid;
+  grid-template-columns: 22rem 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+/* ── ستون چپ ──────────────────────────────────────────────────────────────── */
+
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 5rem);
+  padding-right: 0.25rem;
+}
+
+/* scrollbar ظریف */
+.leftPanel::-webkit-scrollbar {
+  width: 4px;
+}
+.leftPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.leftPanel::-webkit-scrollbar-thumb {
+  background: hsl(0, 0%, 85%);
+  border-radius: 99px;
+}
+
+/* ── ستون راست ────────────────────────────────────────────────────────────── */
+
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 5rem);
+  padding-right: 0.25rem;
+}
+
+.rightPanel::-webkit-scrollbar {
+  width: 4px;
+}
+.rightPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rightPanel::-webkit-scrollbar-thumb {
+  background: hsl(0, 0%, 85%);
+  border-radius: 99px;
+}
+
+/* ── Card ──────────────────────────────────────────────────────────────────── */
+
+.card {
+  background: hsl(0, 0%, 100%);
+  border: 1px solid hsl(0, 0%, 91%);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px hsla(0, 0%, 0%, 0.05);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.cardTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(0, 0%, 30%);
+  margin: 0 0 1rem 0;
+}
+
+/* وقتی cardTitle داخل cardHeader است، margin پایین نباید باشد */
+.cardHeader .cardTitle {
+  margin-bottom: 0;
+}
+
+.cardBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  background: hsl(220, 85%, 96%);
+  color: hsl(220, 70%, 45%);
+  letter-spacing: 0.04em;
+}
+
+/* ── Tab Bar ────────────────────────────────────────────────────────────────── */
+
+.tabBar {
+  display: flex;
+  gap: 0.375rem;
+  background: hsl(0, 0%, 100%);
+  border: 1px solid hsl(0, 0%, 91%);
+  border-radius: 0.875rem;
+  padding: 0.25rem;
+  box-shadow: 0 1px 4px hsla(0, 0%, 0%, 0.05);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.625rem;
+  border: none;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: hsl(0, 0%, 50%);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.tab:hover {
+  background: hsl(0, 0%, 97%);
+  color: hsl(0, 0%, 20%);
+}
+
+.tabActive {
+  background: hsl(220, 80%, 55%);
+  color: hsl(0, 0%, 100%);
+  box-shadow: 0 2px 8px hsla(220, 80%, 55%, 0.35);
+}
+
+.tabActive:hover {
+  background: hsl(220, 80%, 50%);
+  color: hsl(0, 0%, 100%);
+}
+
+.tabIcon {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* ── Shades Grid ─────────────────────────────────────────────────────────── */
+
+.shadesGrid {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 0.375rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.shadeCell {
+  aspect-ratio: 3 / 4;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 400px;
-  gap: var(--space-4);
-  color: var(--text-tertiary);
+  justify-content: flex-end;
+  padding: 0.375rem 0.25rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+  gap: 0.2rem;
 }
 
-.placeholder h2 { font-size: var(--text-2xl); }
-.placeholder p  { font-size: var(--text-base); }
+.shadeCell:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 6px 16px hsla(0, 0%, 0%, 0.18);
+  z-index: 1;
+  position: relative;
+}
+
+.shadeCopied {
+  transform: scale(0.96) !important;
+  opacity: 0.85;
+}
+
+.shadeName {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.shadeHex {
+  font-size: 0.5rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.03em;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* ── Harmony Modes ───────────────────────────────────────────────────────── */
+
+.harmonyModes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+.modeBtn {
+  padding: 0.375rem 0.875rem;
+  border-radius: 99px;
+  border: 1.5px solid hsl(0, 0%, 88%);
+  background: hsl(0, 0%, 100%);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: hsl(0, 0%, 40%);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.modeBtn:hover {
+  border-color: hsl(220, 70%, 55%);
+  color: hsl(220, 70%, 45%);
+  background: hsl(220, 85%, 97%);
+}
+
+.modeBtnActive {
+  border-color: hsl(220, 80%, 55%);
+  background: hsl(220, 80%, 55%);
+  color: hsl(0, 0%, 100%);
+  box-shadow: 0 2px 8px hsla(220, 80%, 55%, 0.3);
+}
+
+.modeBtnActive:hover {
+  background: hsl(220, 80%, 50%);
+  border-color: hsl(220, 80%, 50%);
+  color: hsl(0, 0%, 100%);
+}
+
+/* ── Harmony Grid ────────────────────────────────────────────────────────── */
+
+.harmonyGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.harmonyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  border: 1.5px solid hsl(0, 0%, 91%);
+  border-radius: 0.875rem;
+  background: hsl(0, 0%, 100%);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+  min-width: 6.5rem;
+  flex: 1;
+}
+
+.harmonyCard:hover {
+  border-color: hsl(220, 60%, 65%);
+  box-shadow: 0 4px 16px hsla(0, 0%, 0%, 0.09);
+  transform: translateY(-2px);
+}
+
+.harmonyCopied {
+  border-color: hsl(145, 65%, 50%);
+  background: hsl(145, 65%, 97%);
+}
+
+.harmonyPreview {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px hsla(0, 0%, 0%, 0.15);
+  transition: background 0.15s ease;
+}
+
+.harmonyInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 100%;
+}
+
+.harmonyName {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: hsl(0, 0%, 35%);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.harmonyHex {
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  color: hsl(0, 0%, 18%);
+  text-transform: uppercase;
+}
+
+.harmonyHsl {
+  font-size: 0.6rem;
+  color: hsl(0, 0%, 55%);
+  font-family: 'JetBrains Mono', monospace;
+}

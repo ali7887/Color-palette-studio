@@ -1,0 +1,112 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sectionLabel {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: hsl(0, 0%, 55%);
+  text-transform: uppercase;
+  padding: 0 0.125rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+/* هر Chip یک فرمت رنگ است */
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.625rem;
+  border: 1.5px solid hsl(0, 0%, 91%);
+  background: hsl(0, 0%, 100%);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+  width: 100%;
+}
+
+/* خط رنگی بالای هر chip */
+.chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.chip:hover::before,
+.chip.copied::before {
+  transform: scaleX(1);
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px hsla(0, 0%, 0%, 0.07);
+  transform: translateY(-1px);
+}
+
+.chip.copied {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, white);
+}
+
+.chipLabel {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.chipValue {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: hsl(0, 0%, 18%);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.chipAction {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.625rem;
+  font-size: 0.75rem;
+  color: hsl(0, 0%, 65%);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.chip:hover .chipAction {
+  color: var(--accent);
+  transform: scale(1.1);
+}
+
+.checkIcon {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.copyIcon {
+  font-size: 0.8rem;
+}
