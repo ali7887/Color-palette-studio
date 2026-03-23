@@ -1,0 +1,102 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.swatch {
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--transition-spring),
+    box-shadow var(--transition-base);
+  flex-shrink: 0;
+}
+
+/* --- Sizes --- */
+
+.sm  { width: 32px;  height: 32px; border-radius: var(--radius-sm); }
+.md  { width: 48px;  height: 48px; }
+.lg  { width: 64px;  height: 64px; border-radius: var(--radius-lg); }
+.xl  { width: 80px;  height: 80px; border-radius: var(--radius-xl); }
+
+/* --- States --- */
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.clickable:active {
+  transform: scale(0.96);
+}
+
+.selected {
+  box-shadow: 0 0 0 3px var(--accent-primary), var(--shadow-md);
+  transform: scale(1.05);
+}
+
+/* --- Copy Button --- */
+
+.copyBtn {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  font-family: var(--font-mono);
+  padding: 0;
+}
+
+.swatch:hover .copyBtn {
+  opacity: 1;
+}
+
+.checkmark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: var(--font-bold);
+  pointer-events: none;
+}
+
+/* --- Meta --- */
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+.hex {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
