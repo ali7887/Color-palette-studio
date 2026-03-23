@@ -2,33 +2,22 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--color-bg-elevated);
-  border-right: 1px solid var(--color-border);
-  padding: var(--space-5) 0;
+  padding: 0;
 }
 
-/* ── Logo ── */
+/* Logo بالا */
 .logo {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid hsl(0, 0%, 91%);
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: 0 var(--space-5) var(--space-6);
-  border-bottom: 1px solid var(--color-border);
-  margin-bottom: var(--space-4);
-  text-decoration: none;
+  gap: 0.625rem;
+  flex-shrink: 0;
 }
 
-.logoMark {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--color-primary-500), var(--color-accent-500));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--font-size-lg);
-  box-shadow: var(--shadow-md);
-  flex-shrink: 0;
+.logoIcon {
+  font-size: 1.375rem;
+  line-height: 1;
 }
 
 .logoText {
@@ -36,114 +25,123 @@
   flex-direction: column;
 }
 
-.logoName {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
-  letter-spacing: var(--tracking-tight);
+.logoTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: hsl(0, 0%, 12%);
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
-.logoTagline {
-  font-size: 0.68rem;
-  color: var(--color-text-muted);
-  letter-spacing: var(--tracking-wide);
+.logoSubtitle {
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: hsl(0, 0%, 55%);
   text-transform: uppercase;
-  line-height: 1;
+  letter-spacing: 0.08em;
 }
 
-/* ── Navigation ── */
+/* ناوبری */
 .nav {
   flex: 1;
+  padding: 0.75rem 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: 0 var(--space-3);
-  overflow-y: auto;
+  gap: 0;
 }
 
+/* گروه‌بندی */
+.navSection {
+  padding: 0 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.navSectionLabel {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: hsl(0, 0%, 55%);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 0.25rem 0.375rem;
+  display: block;
+}
+
+/* آیتم ناوبری */
 .navItem {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-3);
-  border-radius: var(--radius-md);
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  width: 100%;
   border: none;
   background: transparent;
-  width: 100%;
   text-align: left;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
   font-family: inherit;
-  transition: background var(--duration-fast) var(--ease-default),
-              color     var(--duration-fast) var(--ease-default),
-              transform var(--duration-fast) var(--ease-spring);
+
+  /* مهم: فقط در محدوده خودش hover شود */
   position: relative;
-  letter-spacing: 0.01em;
 }
 
 .navItem:hover {
-  background: var(--color-bg-subtle);
-  color: var(--color-text-primary);
-  transform: translateX(2px);
+  background-color: hsl(0, 0%, 93%);   /* خاکستری سیمانی روشن */
 }
 
 .navItem.active {
-  background: var(--color-primary-50);
-  color: var(--color-primary-700);
-  font-weight: var(--font-weight-semibold);
+  background-color: hsl(0, 0%, 91%);
+  color: hsl(0, 0%, 10%);
 }
 
-.navItem.active::before {
-  content: '';
-  position: absolute;
-  left: -var(--space-3);
-  top: 50%;
-  transform: translateY(-50%);
-  left: -12px;
-  width: 3px;
-  height: 60%;
-  background: var(--color-primary-500);
-  border-radius: var(--radius-full);
-}
-
-.navIcon {
-  font-size: 1.05rem;
+.navItemIcon {
+  font-size: 0.875rem;
+  width: 1rem;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(0, 0%, 45%);
   flex-shrink: 0;
-  width: 20px;
-  text-align: center;
-  opacity: 0.8;
 }
 
-.navItem.active .navIcon {
-  opacity: 1;
+.navItem.active .navItemIcon {
+  color: hsl(0, 0%, 15%);
 }
 
-.navLabel {
-  flex: 1;
+.navItemText {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: hsl(0, 0%, 35%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* ── Section divider ── */
-.navSection {
-  padding: var(--space-4) var(--space-3) var(--space-2);
-  font-size: 0.65rem;
-  font-weight: var(--font-weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
+.navItem.active .navItemText {
+  color: hsl(0, 0%, 10%);
+  font-weight: 600;
 }
 
-/* ── Footer ── */
+.navItem:hover .navItemText {
+  color: hsl(0, 0%, 15%);
+}
+
+.navItem:hover .navItemIcon {
+  color: hsl(0, 0%, 20%);
+}
+
+/* Footer */
 .footer {
-  padding: var(--space-4) var(--space-5) 0;
-  border-top: 1px solid var(--color-border);
-  margin-top: var(--space-2);
+  padding: 0.875rem 1rem;
+  border-top: 1px solid hsl(0, 0%, 91%);
+  flex-shrink: 0;
 }
 
 .footerText {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-  line-height: var(--leading-relaxed);
+  font-size: 0.625rem;
+  color: hsl(0, 0%, 60%);
+  text-align: center;
+  letter-spacing: 0.03em;
 }

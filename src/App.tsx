@@ -1,40 +1,42 @@
-import React from 'react';
-import { Layout } from './components/Layout/Layout';
+// src/App.tsx — کامل بازنویسی کن
+
+import { useAppStore } from './store/appStore';
+import { Sidebar } from './components/Layout/Sidebar';
+import { Header } from './components/Layout/Header';
 import { PaletteGenerator } from './components/PaletteGenerator/PaletteGenerator';
 import { GradientBuilder } from './components/GradientBuilder/GradientBuilder';
-import { AccessibilityPanel } from './components/AccessibilityPanel/AccessibilityPanel';
-import { PreviewTheater } from './components/PreviewTheater/PreviewTheater';
-import { ExportPanel } from './components/ExportPanel/ExportPanel';
-import { PaletteVault } from './components/PaletteVault/PaletteVault';
-import { useAppStore } from './store/appStore';
+import styles from './App.module.css';
 
-const ViewRouter: React.FC = () => {
+function App() {
   const { state } = useAppStore();
 
-  switch (state.currentView) {
-    case 'palette':
-      return <PaletteGenerator />;
-    case 'gradient':
-      return <GradientBuilder />;
-    case 'accessibility':
-      return <AccessibilityPanel />;
-    case 'preview':
-      return <PreviewTheater />;
-    case 'export':
-      return <ExportPanel />;
-    case 'vault':
-      return <PaletteVault />;
-    default:
-      return <PaletteGenerator />;
-  }
-};
+  const renderView = () => {
+    switch (state.currentView) {
+      case 'palette':
+        return <PaletteGenerator />;
+      case 'gradient':
+        return <GradientBuilder />;
+      default:
+        return <PaletteGenerator />;
+    }
+  };
 
-const App: React.FC = () => {
   return (
-    <Layout>
-      <ViewRouter />
-    </Layout>
+    <div className={styles.appShell}>
+      {/* Sidebar — ستون چپ ثابت */}
+      <aside className={styles.sidebar}>
+        <Sidebar />
+      </aside>
+
+      {/* Right Panel — هدر + محتوا */}
+      <div className={styles.mainPanel}>
+        <Header />
+        <main className={styles.mainContent}>
+          {renderView()}
+        </main>
+      </div>
+    </div>
   );
-};
+}
 
 export default App;
