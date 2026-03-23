@@ -1,53 +1,40 @@
-import React, { type ButtonHTMLAttributes, type ReactNode } from 'react';
+import React from 'react';
 import styles from './Button.module.css';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline';
-type ButtonSize = 'sm' | 'md' | 'lg';
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  isLoading?: boolean;
-  leftIcon?: ReactNode;
-  rightIcon?: ReactNode;
-  children: ReactNode;
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  loading?: boolean;
+  icon?: React.ReactNode;
 }
 
 export const Button: React.FC<ButtonProps> = ({
-  variant = 'primary',
+  variant = 'secondary',
   size = 'md',
-  isLoading = false,
-  leftIcon,
-  rightIcon,
+  loading = false,
+  icon,
   children,
   className = '',
   disabled,
   ...rest
 }) => {
-  const classes = [
-    styles.btn,
-    styles[variant],
-    styles[size],
-    isLoading ? styles.loading : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <button
-      className={classes}
-      disabled={disabled || isLoading}
+      className={[
+        styles.button,
+        styles[variant],
+        styles[size],
+        loading ? styles.loading : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      disabled={disabled || loading}
       {...rest}
     >
-      {isLoading && <span className={styles.spinner} aria-hidden="true" />}
-      {!isLoading && leftIcon && (
-        <span className={styles.icon}>{leftIcon}</span>
-      )}
-      <span className={styles.label}>{children}</span>
-      {!isLoading && rightIcon && (
-        <span className={styles.icon}>{rightIcon}</span>
-      )}
+      {loading && <span className={styles.spinner} aria-hidden="true" />}
+      {icon && !loading && <span className={styles.icon}>{icon}</span>}
+      {children && <span className={styles.label}>{children}</span>}
     </button>
   );
 };
