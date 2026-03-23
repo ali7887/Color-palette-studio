@@ -1,111 +1,149 @@
 .sidebar {
-  width: 200px;
-  height: 100vh;
-  background-color: var(--bg-surface);
-  border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  padding: var(--space-4) var(--space-3);
-  gap: var(--space-2);
-  flex-shrink: 0;
-  animation: slideInLeft 300ms ease;
+  height: 100%;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-5) 0;
 }
 
-/* --- Logo --- */
-
+/* ── Logo ── */
 .logo {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding: 0 var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
   margin-bottom: var(--space-4);
+  text-decoration: none;
 }
 
-.logoIcon {
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  border-radius: var(--radius-md);
+.logoMark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-accent-500));
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: var(--font-bold);
-  font-size: var(--text-base);
-  color: white;
+  font-size: var(--font-size-lg);
+  box-shadow: var(--shadow-md);
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
 }
 
 .logoText {
-  font-size: var(--text-base);
-  font-weight: var(--font-bold);
-  color: var(--text-primary);
-  letter-spacing: -0.03em;
+  display: flex;
+  flex-direction: column;
 }
 
-/* --- Nav --- */
+.logoName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+}
 
+.logoTagline {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ── Navigation ── */
 .nav {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  flex: 1;
+  padding: 0 var(--space-3);
+  overflow-y: auto;
 }
 
-.navItem,
-.themeBtn {
+.navItem {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-3);
   border-radius: var(--radius-md);
-  background: transparent;
-  border: none;
   cursor: pointer;
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  font-family: var(--font-sans);
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-fast);
-  text-align: left;
+  border: none;
+  background: transparent;
   width: 100%;
+  text-align: left;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-family: inherit;
+  transition: background var(--duration-fast) var(--ease-default),
+              color     var(--duration-fast) var(--ease-default),
+              transform var(--duration-fast) var(--ease-spring);
+  position: relative;
+  letter-spacing: 0.01em;
 }
 
-.navItem:hover,
-.themeBtn:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
+.navItem:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
   transform: translateX(2px);
 }
 
 .navItem.active {
-  background-color: var(--accent-primary-muted);
-  color: var(--text-accent);
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  font-weight: var(--font-weight-semibold);
 }
 
-.navItem.active .navIcon {
-  filter: none;
+.navItem.active::before {
+  content: '';
+  position: absolute;
+  left: -var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  left: -12px;
+  width: 3px;
+  height: 60%;
+  background: var(--color-primary-500);
+  border-radius: var(--radius-full);
 }
 
 .navIcon {
-  font-size: 18px;
-  width: 22px;
-  text-align: center;
+  font-size: 1.05rem;
   flex-shrink: 0;
-  line-height: 1;
+  width: 20px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.navItem.active .navIcon {
+  opacity: 1;
 }
 
 .navLabel {
-  font-size: var(--text-sm);
-  letter-spacing: -0.01em;
+  flex: 1;
 }
 
-/* --- Footer --- */
+/* ── Section divider ── */
+.navSection {
+  padding: var(--space-4) var(--space-3) var(--space-2);
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
 
+/* ── Footer ── */
 .footer {
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-4) var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-2);
+}
+
+.footerText {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
 }

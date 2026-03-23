@@ -1,114 +1,94 @@
 import React from 'react';
 import { useAppStore } from '../../store/appStore';
-import type { AppView } from '../../types/color.types';
-import { Tooltip } from '../shared/Tooltip';
 import styles from './Sidebar.module.css';
 
-interface NavItem {
-  view: AppView;
-  icon: string;
-  label: string;
-  description: string;
-}
-
-const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS = [
   {
-    view: 'palette',
-    icon: '🎨',
-    label: 'Palette',
-    description: 'Generate color palettes',
+    id: 'palette',
+    icon: '✦',
+    label: 'Palette Generator',
+    section: 'Create',
   },
   {
-    view: 'gradient',
-    icon: '🌊',
-    label: 'Gradient',
-    description: 'Build CSS gradients',
+    id: 'gradient',
+    icon: '◈',
+    label: 'Gradient Builder',
+    section: null,
   },
   {
-    view: 'accessibility',
-    icon: '♿',
-    label: 'A11y',
-    description: 'WCAG contrast checker',
+    id: 'accessibility',
+    icon: '◎',
+    label: 'Contrast Checker',
+    section: 'Analyze',
   },
   {
-    view: 'preview',
-    icon: '🖥️',
-    label: 'Preview',
-    description: 'UI preview theater',
+    id: 'preview',
+    icon: '▦',
+    label: 'UI Preview',
+    section: null,
   },
   {
-    view: 'export',
-    icon: '📤',
-    label: 'Export',
-    description: 'Export design tokens',
+    id: 'export',
+    icon: '⬡',
+    label: 'Export Tokens',
+    section: 'Output',
   },
   {
-    view: 'vault',
-    icon: '🗄️',
-    label: 'Vault',
-    description: 'Saved palettes',
+    id: 'vault',
+    icon: '⊟',
+    label: 'Palette Vault',
+    section: null,
   },
-];
+] as const;
 
 export const Sidebar: React.FC = () => {
   const { state, dispatch } = useAppStore();
 
-  const handleNavClick = (view: AppView) => {
-    dispatch({ type: 'SET_VIEW', payload: view });
-  };
-
-  const handleThemeToggle = () => {
-    dispatch({ type: 'TOGGLE_DARK_MODE' });
-  };
+  let lastSection: string | null = null;
 
   return (
     <aside className={styles.sidebar}>
       {/* Logo */}
       <div className={styles.logo}>
-        <div className={styles.logoIcon}>
-          <span>P</span>
+        <div className={styles.logoMark}>🎨</div>
+        <div className={styles.logoText}>
+          <span className={styles.logoName}>Palette Studio</span>
+          <span className={styles.logoTagline}>Color Tooling</span>
         </div>
-        <span className={styles.logoText}>Palette</span>
       </div>
 
       {/* Navigation */}
-      <nav className={styles.nav} role="navigation" aria-label="Main navigation">
-        {NAV_ITEMS.map((item) => (
-          <Tooltip key={item.view} content={item.description} position="right">
-            <button
-              className={`${styles.navItem} ${
-                state.currentView === item.view ? styles.active : ''
-              }`}
-              onClick={() => handleNavClick(item.view)}
-              aria-label={item.label}
-              aria-current={state.currentView === item.view ? 'page' : undefined}
-            >
-              <span className={styles.navIcon} aria-hidden="true">
-                {item.icon}
-              </span>
-              <span className={styles.navLabel}>{item.label}</span>
-            </button>
-          </Tooltip>
-        ))}
+      <nav className={styles.nav}>
+        {NAV_ITEMS.map((item) => {
+          const showSection = item.section && item.section !== lastSection;
+          if (item.section) lastSection = item.section;
+
+          return (
+            <React.Fragment key={item.id}>
+              {showSection && (
+                <div className={styles.navSection}>{item.section}</div>
+              )}
+              <button
+                className={`${styles.navItem} ${
+                  state.activeView === item.id ? styles.active : ''
+                }`}
+                onClick={() =>
+                  dispatch({ type: 'SET_VIEW', payload: item.id as any })
+                }
+              >
+                <span className={styles.navIcon}>{item.icon}</span>
+                <span className={styles.navLabel}>{item.label}</span>
+              </button>
+            </React.Fragment>
+          );
+        })}
       </nav>
 
       {/* Footer */}
       <div className={styles.footer}>
-        <Tooltip
-          content={state.isDarkMode ? 'Switch to Light' : 'Switch to Dark'}
-          position="right"
-        >
-          <button
-            className={styles.themeBtn}
-            onClick={handleThemeToggle}
-            aria-label="Toggle theme"
-          >
-            <span aria-hidden="true">{state.isDarkMode ? '☀️' : '🌙'}</span>
-            <span className={styles.navLabel}>
-              {state.isDarkMode ? 'Light' : 'Dark'}
-            </span>
-          </button>
-        </Tooltip>
+        <p className={styles.footerText}>
+          Built with React + TypeScript
+        </p>
       </div>
     </aside>
   );

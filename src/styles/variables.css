@@ -1,151 +1,134 @@
-/* ============================================================
-   DESIGN TOKENS — CSS CUSTOM PROPERTIES
-   ============================================================ */
-
 :root {
-  /* --- Spacing Scale --- */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
+  /* ═══════════════════════════════════════
+     COLOR PALETTE — گرم‌تر، انسانی‌تر
+  ═══════════════════════════════════════ */
 
-  /* --- Border Radius --- */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 24px;
+  /* Primary — بنفش گرم به جای آبی سرد */
+  --color-primary-50:  #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #8b5cf6;
+  --color-primary-600: #7c3aed;
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
+
+  /* Accent — رزگلد گرم */
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+
+  /* Surface — کرم گرم به جای خاکستری سرد */
+  --color-bg-base:       #fdfcfb;   /* کرم خیلی کم‌رنگ */
+  --color-bg-surface:    #f9f7f4;   /* کرم روشن‌تر */
+  --color-bg-elevated:   #ffffff;   /* سفید خالص */
+  --color-bg-subtle:     #f3f0ec;   /* کرم تیره‌تر */
+  --color-bg-overlay:    #ede9e3;   /* برای hover */
+
+  /* Border — نرم‌تر */
+  --color-border:        #e8e3dc;
+  --color-border-strong: #d4cdc4;
+  --color-border-focus:  #8b5cf6;
+
+  /* Text — گرم‌تر از خاکستری خالص */
+  --color-text-primary:   #1c1917;   /* قهوه‌ای خیلی تیره */
+  --color-text-secondary: #57534e;   /* قهوه‌ای متوسط */
+  --color-text-muted:     #a8a29e;   /* قهوه‌ای روشن */
+  --color-text-on-primary: #ffffff;
+
+  /* Semantic */
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-error:   #dc2626;
+  --color-info:    #0284c7;
+
+  /* ═══════════════════════════════════════
+     TYPOGRAPHY — نرم‌تر، خواناتر
+  ═══════════════════════════════════════ */
+  --font-sans:  'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-display: 'Inter', system-ui, sans-serif;
+
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.875rem;   /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg:   1.125rem;   /* 18px */
+  --font-size-xl:   1.25rem;    /* 20px */
+  --font-size-2xl:  1.5rem;     /* 24px */
+  --font-size-3xl:  1.875rem;   /* 30px */
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Line height نرم */
+  --leading-tight:  1.25;
+  --leading-normal: 1.6;
+  --leading-relaxed:1.75;
+
+  --tracking-tight:  -0.025em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.025em;
+
+  /* ═══════════════════════════════════════
+     SPACING — نسبت طلایی
+  ═══════════════════════════════════════ */
+  --space-1:  0.25rem;   /*  4px */
+  --space-2:  0.5rem;    /*  8px */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+
+  /* ═══════════════════════════════════════
+     BORDER RADIUS — نرم، ارگانیک
+  ═══════════════════════════════════════ */
+  --radius-sm:   0.375rem;   /* 6px */
+  --radius-md:   0.625rem;   /* 10px */
+  --radius-lg:   0.875rem;   /* 14px */
+  --radius-xl:   1.25rem;    /* 20px */
+  --radius-2xl:  1.75rem;    /* 28px */
   --radius-full: 9999px;
 
-  /* --- Typography --- */
-  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  /* ═══════════════════════════════════════
+     SHADOW — لایه‌ای، طبیعی
+  ═══════════════════════════════════════ */
+  --shadow-xs:  0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-sm:  0 1px 3px rgba(28, 25, 23, 0.06), 
+                0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md:  0 4px 6px  rgba(28, 25, 23, 0.05), 
+                0 2px 4px  rgba(28, 25, 23, 0.04);
+  --shadow-lg:  0 10px 15px rgba(28, 25, 23, 0.06), 
+                0 4px  6px  rgba(28, 25, 23, 0.04);
+  --shadow-xl:  0 20px 25px rgba(28, 25, 23, 0.07), 
+                0 8px  10px rgba(28, 25, 23, 0.04);
+  --shadow-focus: 0 0 0 3px rgba(139, 92, 246, 0.2);
 
-  --text-xs: 11px;
-  --text-sm: 13px;
-  --text-base: 15px;
-  --text-lg: 17px;
-  --text-xl: 20px;
-  --text-2xl: 24px;
-  --text-3xl: 30px;
-  --text-4xl: 36px;
+  /* ═══════════════════════════════════════
+     TRANSITIONS — نرم، organic
+  ═══════════════════════════════════════ */
+  --duration-fast:   120ms;
+  --duration-normal: 220ms;
+  --duration-slow:   380ms;
+  --duration-slower: 550ms;
 
-  --font-normal: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
-  --font-bold: 700;
+  --ease-default:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:       cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:      cubic-bezier(0, 0, 0.2, 1);
 
-  /* --- Transitions --- */
-  --transition-fast: 120ms ease;
-  --transition-base: 200ms ease;
-  --transition-slow: 350ms ease;
-  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  /* --- Shadows --- */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.4);
-
-  /* --- Z-Index Scale --- */
-  --z-base: 0;
-  --z-raised: 10;
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-overlay: 300;
-  --z-modal: 400;
-  --z-toast: 500;
-}
-
-/* ============================================================
-   DARK THEME (default)
-   ============================================================ */
-
-[data-theme='dark'] {
-  /* Backgrounds */
-  --bg-base: #0a0a0f;
-  --bg-surface: #111118;
-  --bg-elevated: #1a1a24;
-  --bg-overlay: #22222e;
-  --bg-hover: #2a2a38;
-  --bg-active: #32324a;
-
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-default: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --border-focus: rgba(99, 102, 241, 0.6);
-
-  /* Text */
-  --text-primary: #f0f0f8;
-  --text-secondary: #a0a0b8;
-  --text-tertiary: #606078;
-  --text-disabled: #404050;
-  --text-inverse: #0a0a0f;
-  --text-accent: #818cf8;
-
-  /* Brand / Accent */
-  --accent-primary: #6366f1;
-  --accent-primary-hover: #818cf8;
-  --accent-primary-muted: rgba(99, 102, 241, 0.15);
-  --accent-secondary: #ec4899;
-  --accent-secondary-hover: #f472b6;
-  --accent-success: #22c55e;
-  --accent-warning: #f59e0b;
-  --accent-error: #ef4444;
-  --accent-info: #3b82f6;
-
-  /* Scrollbar */
-  --scrollbar-track: var(--bg-surface);
-  --scrollbar-thumb: var(--bg-overlay);
-}
-
-/* ============================================================
-   LIGHT THEME
-   ============================================================ */
-
-[data-theme='light'] {
-  /* Backgrounds */
-  --bg-base: #f8f8fc;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f0f0f8;
-  --bg-overlay: #e8e8f4;
-  --bg-hover: #e0e0ec;
-  --bg-active: #d8d8e8;
-
-  /* Borders */
-  --border-subtle: rgba(0, 0, 0, 0.04);
-  --border-default: rgba(0, 0, 0, 0.1);
-  --border-strong: rgba(0, 0, 0, 0.18);
-  --border-focus: rgba(99, 102, 241, 0.5);
-
-  /* Text */
-  --text-primary: #0a0a1a;
-  --text-secondary: #4a4a6a;
-  --text-tertiary: #8a8aaa;
-  --text-disabled: #b0b0c8;
-  --text-inverse: #f0f0f8;
-  --text-accent: #4f52d4;
-
-  /* Brand / Accent */
-  --accent-primary: #6366f1;
-  --accent-primary-hover: #4f52d4;
-  --accent-primary-muted: rgba(99, 102, 241, 0.1);
-  --accent-secondary: #ec4899;
-  --accent-secondary-hover: #d43580;
-  --accent-success: #16a34a;
-  --accent-warning: #d97706;
-  --accent-error: #dc2626;
-  --accent-info: #2563eb;
-
-  /* Scrollbar */
-  --scrollbar-track: var(--bg-elevated);
-  --scrollbar-thumb: var(--bg-overlay);
+  /* ═══════════════════════════════════════
+     LAYOUT
+  ═══════════════════════════════════════ */
+  --sidebar-width: 220px;
+  --header-height: 60px;
 }
