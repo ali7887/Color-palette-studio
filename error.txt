@@ -1,0 +1,59 @@
+ 1- در صفحه اصلی:
+"Color Scale
+11 shades · click to copy HEX
+
+50
+#F1F5FD
+
+100
+#DFE8FB
+
+200
+#BFD2F8
+
+300
+#88ABF2
+
+400
+#5184EC
+
+500
+●
+"
+"Shade Scale
+11 stops
+
+50
+#F1F5FD
+
+100
+#DFE8FB
+
+200
+#BFD2F8
+
+300
+#88ABF2
+
+400
+#5184EC
+
+500
+#195EE6
+
+600
+#144BB8
+
+700
+#103C93
+
+800
+#0C2D6E
+
+900
+#081E49
+
+950
+#05132E"
+فرق shade scale and color scale چیست؟ بنظرم هر دو یک کار را انجام میدهند و بنظرم shade scale  فقط وجودش کافیست.
+Option B (Contrast Checker) 2- این را شروع کن سپس 

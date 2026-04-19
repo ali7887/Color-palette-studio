@@ -1,0 +1,73 @@
+/* ── Chip ─────────────────────────────────────────────────── */
+.chip {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     flex-start;
+  justify-content: flex-end;
+  padding:         0.5rem 0.625rem;
+  border:          none;
+  border-radius:   var(--radius-md, 8px);
+  cursor:          pointer;
+  transition:      transform 120ms ease, box-shadow 120ms ease;
+  min-height:      4.5rem;
+  width:           100%;
+  gap:             0.25rem;
+  position:        relative;
+  outline:         none;
+}
+
+.chip:hover {
+  transform:   translateY(-2px);
+  box-shadow:  0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index:     1;
+}
+
+.chip:active {
+  transform:  translateY(0);
+  box-shadow: none;
+}
+
+.chip:focus-visible {
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.6);
+}
+
+/* ── Base Highlight ───────────────────────────────────────── */
+.chipBase {
+  box-shadow:  0 0 0 2.5px currentColor;
+  transform:   scale(1.04);
+  z-index:     2;
+}
+
+.chipBase:hover {
+  transform: scale(1.04) translateY(-2px);
+}
+
+/* ── Text ─────────────────────────────────────────────────── */
+.level {
+  font-size:   0.6875rem;
+  font-weight: 600;
+  opacity:     0.75;
+  display:     flex;
+  align-items: center;
+  gap:         0.25rem;
+  line-height: 1;
+}
+
+.baseBadge {
+  font-size: 0.5rem;
+  opacity:   0.9;
+}
+
+.hexValue {
+  font-size:   0.6875rem;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  opacity:     0.9;
+  line-height: 1;
+}
+
+/* ── Copied State ─────────────────────────────────────────── */
+.chip:has(.hexValue:contains('✓')) .hexValue {
+  opacity: 1;
+  font-weight: 700;
+}

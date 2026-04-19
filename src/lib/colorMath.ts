@@ -1,18 +1,25 @@
-import type { RGB, HSL, HSB, CMYK, LAB, Color } from '../types/color.types';
-
+// src/lib/colorMath.ts
 // ============================================================
-// ID GENERATOR
-// ============================================================
-
-export const generateId = (): string =>
-  `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-
-// ============================================================
-// HEX ↔ RGB
+// توابع ریاضی رنگ: تبدیل فضاهای رنگی، تولید پالت، کنتراست
 // ============================================================
 
-export const hexToRgb = (hex: string): RGB => {
-  const clean = hex.replace('#', '');
+import type { Color } from '../types/color.types';
+import {
+  getRelativeLuminanceFromRGB,
+  getContrastRatio as engineGetContrastRatio,
+} from './contrastEngine';
+
+// ============================================================
+// SECTION 1: HEX ↔ RGB
+// ============================================================
+
+/**
+ * رشته hex را به اجزای RGB تبدیل می‌کند
+ * پشتیبانی از فرمت‌های #RGB و #RRGGBB
+ */
+export function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  // نرمال‌سازی: حذف # و گسترش فرمت کوتاه
+  const clean = hex.replace(/^#/, '');
   const full =
     clean.length === 3
       ? clean
@@ -21,26 +28,49 @@ export const hexToRgb = (hex: string): RGB => {
           .join('')
       : clean;
 
+  if (!/^[0-9A-Fa-f]{6}$/.test(full)) {
+    throw new Error(`Invalid hex color: "${hex}"`);
+  }
+
   return {
     r: parseInt(full.slice(0, 2), 16),
     g: parseInt(full.slice(2, 4), 16),
     b: parseInt(full.slice(4, 6), 16),
   };
-};
+}
 
-export const rgbToHex = ({ r, g, b }: RGB): string => {
-  const toHex = (n: number): string => {
-    const clamped = Math.max(0, Math.min(255, Math.round(n)));
-    return clamped.toString(16).padStart(2, '0');
-  };
+/**
+ * مقادیر RGB را به رشته hex تبدیل می‌کند
+ * خروجی: #RRGGBB با حروف بزرگ
+ */
+export function rgbToHex(r: number, g: number, b: number): string {
+  const toHex = (n: number): string =>
+    Math.round(Math.max(0, Math.min(255, n)))
+      .toString(16)
+      .padStart(2, '0')
+      .toUpperCase();
+
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-};
+}
 
 // ============================================================
-// RGB ↔ HSL
+// SECTION 2: RGB ↔ HSL
+// H: [0,360)   S: [0,100]   L: [0,100]
 // ============================================================
 
-export const rgbToHsl = ({ r, g, b }: RGB): HSL => {
+/**
+ * تبدیل RGB به HSL
+ *
+ * فرمول‌ها:
+ * - $M = \max(R,G,B)$،  $m = \min(R,G,B)$،  $\delta = M - m$
+ * - $L = \frac{M + m}{2}$
+ * - $S = \frac{\delta}{1 - |2L - 1|}$  (اگر $\delta \neq 0$)
+ */
+export function rgbToHsl(
+  r: number,
+  g: number,
+  b: number
+): { h: number; s: number; l: number } {
   const rn = r / 255;
   const gn = g / 255;
   const bn = b / 255;
@@ -49,68 +79,82 @@ export const rgbToHsl = ({ r, g, b }: RGB): HSL => {
   const min = Math.min(rn, gn, bn);
   const delta = max - min;
 
-  let h = 0;
-  let s = 0;
+  // Lightness
   const l = (max + min) / 2;
 
+  // Saturation
+  let s = 0;
   if (delta !== 0) {
     s = delta / (1 - Math.abs(2 * l - 1));
+  }
 
-    switch (max) {
-      case rn:
-        h = ((gn - bn) / delta + (gn < bn ? 6 : 0)) / 6;
-        break;
-      case gn:
-        h = ((bn - rn) / delta + 2) / 6;
-        break;
-      case bn:
-        h = ((rn - gn) / delta + 4) / 6;
-        break;
-    }
+  // Hue
+  let h = 0;
+  if (delta !== 0) {
+    if (max === rn)      h = ((gn - bn) / delta + 6) % 6;
+    else if (max === gn) h = (bn - rn) / delta + 2;
+    else                 h = (rn - gn) / delta + 4;
+    h *= 60;
   }
 
   return {
-    h: Math.round(h * 360),
+    h: Math.round(h),
     s: Math.round(s * 100),
     l: Math.round(l * 100),
   };
-};
+}
 
-export const hslToRgb = ({ h, s, l }: HSL): RGB => {
+/**
+ * تبدیل HSL به RGB
+ *
+ * فرمول: از الگوریتم استاندارد CSS Color Level 4 استفاده می‌شود
+ * - $C = (1 - |2L - 1|) \cdot S$
+ * - $X = C \cdot (1 - |H/60 \bmod 2 - 1|)$
+ */
+export function hslToRgb(
+  h: number,
+  s: number,
+  l: number
+): { r: number; g: number; b: number } {
+  // نرمال‌سازی به بازه [0,1]
   const sn = s / 100;
   const ln = l / 100;
-  const hn = h / 360;
 
-  if (sn === 0) {
-    const val = Math.round(ln * 255);
-    return { r: val, g: val, b: val };
-  }
+  const c = (1 - Math.abs(2 * ln - 1)) * sn; // Chroma
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = ln - c / 2;
 
-  const hue2rgb = (p: number, q: number, t: number): number => {
-    let tn = t;
-    if (tn < 0) tn += 1;
-    if (tn > 1) tn -= 1;
-    if (tn < 1 / 6) return p + (q - p) * 6 * tn;
-    if (tn < 1 / 2) return q;
-    if (tn < 2 / 3) return p + (q - p) * (2 / 3 - tn) * 6;
-    return p;
-  };
+  let r1 = 0, g1 = 0, b1 = 0;
 
-  const q = ln < 0.5 ? ln * (1 + sn) : ln + sn - ln * sn;
-  const p = 2 * ln - q;
+  if      (h < 60)  { r1 = c; g1 = x; b1 = 0; }
+  else if (h < 120) { r1 = x; g1 = c; b1 = 0; }
+  else if (h < 180) { r1 = 0; g1 = c; b1 = x; }
+  else if (h < 240) { r1 = 0; g1 = x; b1 = c; }
+  else if (h < 300) { r1 = x; g1 = 0; b1 = c; }
+  else              { r1 = c; g1 = 0; b1 = x; }
 
   return {
-    r: Math.round(hue2rgb(p, q, hn + 1 / 3) * 255),
-    g: Math.round(hue2rgb(p, q, hn) * 255),
-    b: Math.round(hue2rgb(p, q, hn - 1 / 3) * 255),
+    r: Math.round((r1 + m) * 255),
+    g: Math.round((g1 + m) * 255),
+    b: Math.round((b1 + m) * 255),
   };
-};
+}
 
 // ============================================================
-// RGB ↔ HSB
+// SECTION 3: RGB ↔ HSV
+// H: [0,360)   S: [0,100]   V: [0,100]
 // ============================================================
 
-export const rgbToHsb = ({ r, g, b }: RGB): HSB => {
+/**
+ * تبدیل RGB به HSV (HSB)
+ * - $V = \max(R,G,B)$
+ * - $S = \delta / V$  (اگر $V \neq 0$)
+ */
+export function rgbToHsv(
+  r: number,
+  g: number,
+  b: number
+): { h: number; s: number; v: number } {
   const rn = r / 255;
   const gn = g / 255;
   const bn = b / 255;
@@ -119,204 +163,182 @@ export const rgbToHsb = ({ r, g, b }: RGB): HSB => {
   const min = Math.min(rn, gn, bn);
   const delta = max - min;
 
-  let h = 0;
+  const v = max;
   const s = max === 0 ? 0 : delta / max;
-  const bv = max;
 
+  let h = 0;
   if (delta !== 0) {
-    switch (max) {
-      case rn:
-        h = ((gn - bn) / delta + (gn < bn ? 6 : 0)) / 6;
-        break;
-      case gn:
-        h = ((bn - rn) / delta + 2) / 6;
-        break;
-      case bn:
-        h = ((rn - gn) / delta + 4) / 6;
-        break;
-    }
+    if      (max === rn) h = ((gn - bn) / delta + 6) % 6;
+    else if (max === gn) h = (bn - rn) / delta + 2;
+    else                 h = (rn - gn) / delta + 4;
+    h *= 60;
   }
 
   return {
-    h: Math.round(h * 360),
+    h: Math.round(h),
     s: Math.round(s * 100),
-    b: Math.round(bv * 100),
+    v: Math.round(v * 100),
   };
-};
+}
 
 // ============================================================
-// RGB ↔ CMYK
+// SECTION 4: RGB → CIE Lab
+// فضای رنگی perceptually uniform
 // ============================================================
 
-export const rgbToCmyk = ({ r, g, b }: RGB): CMYK => {
-  const rn = r / 255;
-  const gn = g / 255;
-  const bn = b / 255;
+/** تبدیل RGB به XYZ (D65 illuminant) */
+function rgbToXyz(
+  r: number,
+  g: number,
+  b: number
+): { x: number; y: number; z: number } {
+  // گاما‌زدایی (linearization)
+  const toLinear = (c: number): number => {
+    const n = c / 255;
+    return n <= 0.04045 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
+  };
 
-  const k = 1 - Math.max(rn, gn, bn);
+  const rl = toLinear(r);
+  const gl = toLinear(g);
+  const bl = toLinear(b);
 
-  if (k === 1) return { c: 0, m: 0, y: 0, k: 100 };
+  // ماتریس تبدیل sRGB → XYZ (D65)
+  return {
+    x: rl * 0.4124564 + gl * 0.3575761 + bl * 0.1804375,
+    y: rl * 0.2126729 + gl * 0.7151522 + bl * 0.0721750,
+    z: rl * 0.0193339 + gl * 0.1191920 + bl * 0.9503041,
+  };
+}
+
+/** تابع کمکی XYZ → Lab */
+function labF(t: number): number {
+  const delta = 6 / 29;
+  return t > delta ** 3
+    ? Math.cbrt(t)
+    : t / (3 * delta ** 2) + 4 / 29;
+}
+
+/**
+ * تبدیل RGB به CIE L*a*b*
+ *
+ * نقطه سفید مرجع D65:
+ * $X_n = 0.95047$،  $Y_n = 1.00000$،  $Z_n = 1.08883$
+ */
+export function rgbToLab(
+  r: number,
+  g: number,
+  b: number
+): { l: number; a: number; b: number } {
+  const { x, y, z } = rgbToXyz(r, g, b);
+
+  // نرمال‌سازی با نقطه سفید D65
+  const fx = labF(x / 0.95047);
+  const fy = labF(y / 1.00000);
+  const fz = labF(z / 1.08883);
 
   return {
-    c: Math.round(((1 - rn - k) / (1 - k)) * 100),
-    m: Math.round(((1 - gn - k) / (1 - k)) * 100),
-    y: Math.round(((1 - bn - k) / (1 - k)) * 100),
-    k: Math.round(k * 100),
+    l: Math.round((116 * fy - 16) * 100) / 100,
+    a: Math.round((500 * (fx - fy)) * 100) / 100,
+    b: Math.round((200 * (fy - fz)) * 100) / 100,
   };
-};
+}
 
 // ============================================================
-// RGB ↔ LAB (via XYZ)
+// SECTION 5: UTILITY
 // ============================================================
 
-const linearize = (c: number): number => {
-  const cn = c / 255;
-  return cn <= 0.04045 ? cn / 12.92 : Math.pow((cn + 0.055) / 1.055, 2.4);
-};
+/** شناسه تصادفی 9 کاراکتری تولید می‌کند */
+export function generateId(): string {
+  return Math.random().toString(36).slice(2, 11);
+}
 
-export const rgbToLab = ({ r, g, b }: RGB): LAB => {
-  const rl = linearize(r);
-  const gl = linearize(g);
-  const bl = linearize(b);
+// ============================================================
+// SECTION 6: COLOR OBJECT
+// ============================================================
 
-  // sRGB to XYZ (D65)
-  const x = (rl * 0.4124564 + gl * 0.3575761 + bl * 0.1804375) / 0.95047;
-  const y = (rl * 0.2126729 + gl * 0.7151522 + bl * 0.072175) / 1.0;
-  const z = (rl * 0.0193339 + gl * 0.119192 + bl * 0.9503041) / 1.08883;
-
-  const f = (t: number): number =>
-    t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
-
-  const fx = f(x);
-  const fy = f(y);
-  const fz = f(z);
+/**
+ * یک شیء Color کامل از روی hex string می‌سازد
+ */
+export function createColor(hex: string, name: string = ''): Color {
+  const normalizedHex = hex.startsWith('#') ? hex : `#${hex}`;
+  const rgb = hexToRgb(normalizedHex);
+  const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+  const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+  const lab = rgbToLab(rgb.r, rgb.g, rgb.b);
 
   return {
-    l: Math.round((116 * fy - 16) * 10) / 10,
-    a: Math.round((500 * (fx - fy)) * 10) / 10,
-    b: Math.round((200 * (fy - fz)) * 10) / 10,
-  };
-};
-
-// ============================================================
-// COLOR FACTORY — creates a full Color object from hex
-// ============================================================
-
-export const createColor = (hex: string, name?: string): Color => {
-  const cleanHex = hex.startsWith('#') ? hex : `#${hex}`;
-  const rgb = hexToRgb(cleanHex);
-  const hsl = rgbToHsl(rgb);
-
-  return {
-    id: generateId(),
-    hex: cleanHex.toUpperCase(),
+    id:     generateId(),
+    hex:    normalizedHex.toUpperCase(),
     rgb,
     hsl,
+    hsv,
+    lab,
     name,
+    locked: false,
   };
-};
+}
 
 // ============================================================
-// COLOR MANIPULATION
+// SECTION 7: COLOR MANIPULATIONS
 // ============================================================
 
-export const lighten = (color: Color, amount: number): Color => {
-  const newL = Math.min(100, color.hsl.l + amount);
-  const newHsl: HSL = { ...color.hsl, l: newL };
-  const newRgb = hslToRgb(newHsl);
-  const newHex = rgbToHex(newRgb);
-  return createColor(newHex);
-};
+/**
+ * Hue رنگ را به اندازه degrees می‌چرخاند
+ * @param degrees - مقدار چرخش در بازه (-360, 360)
+ */
+export function rotateHue(color: Color, degrees: number): Color {
+  const newHue = ((color.hsl.h + degrees) % 360 + 360) % 360;
+  const rgb    = hslToRgb(newHue, color.hsl.s, color.hsl.l);
+  const hex    = rgbToHex(rgb.r, rgb.g, rgb.b);
 
-export const darken = (color: Color, amount: number): Color => {
-  const newL = Math.max(0, color.hsl.l - amount);
-  const newHsl: HSL = { ...color.hsl, l: newL };
-  const newRgb = hslToRgb(newHsl);
-  const newHex = rgbToHex(newRgb);
-  return createColor(newHex);
-};
+  return createColor(hex);
+}
 
-export const saturate = (color: Color, amount: number): Color => {
-  const newS = Math.min(100, color.hsl.s + amount);
-  const newHsl: HSL = { ...color.hsl, s: newS };
-  const newRgb = hslToRgb(newHsl);
-  return createColor(rgbToHex(newRgb));
-};
+/**
+ * مقیاس سایه‌های یک رنگ را با 9 سطح روشنایی تولید می‌کند
+ * سطوح lightness: 95، 85، 75، 65، 50، 35، 25، 15، 10
+ */
+export function generateShadeScale(baseColor: Color): Color[] {
+  const lightnesses = [95, 85, 75, 65, 50, 35, 25, 15, 10] as const;
 
-export const desaturate = (color: Color, amount: number): Color => {
-  const newS = Math.max(0, color.hsl.s - amount);
-  const newHsl: HSL = { ...color.hsl, s: newS };
-  const newRgb = hslToRgb(newHsl);
-  return createColor(rgbToHex(newRgb));
-};
-
-export const rotateHue = (color: Color, degrees: number): Color => {
-  const newH = (color.hsl.h + degrees + 360) % 360;
-  const newHsl: HSL = { ...color.hsl, h: newH };
-  const newRgb = hslToRgb(newHsl);
-  return createColor(rgbToHex(newRgb));
-};
-
-export const mixColors = (color1: Color, color2: Color, weight = 0.5): Color => {
-  const r = Math.round(color1.rgb.r * (1 - weight) + color2.rgb.r * weight);
-  const g = Math.round(color1.rgb.g * (1 - weight) + color2.rgb.g * weight);
-  const b = Math.round(color1.rgb.b * (1 - weight) + color2.rgb.b * weight);
-  return createColor(rgbToHex({ r, g, b }));
-};
+  return lightnesses.map((l) => {
+    const rgb = hslToRgb(baseColor.hsl.h, baseColor.hsl.s, l);
+    const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+    return createColor(hex);
+  });
+}
 
 // ============================================================
-// SHADE SCALE GENERATOR (Tailwind-like: 50–950)
+// SECTION 8: CONTRAST (wrapper روی contrastEngine)
 // ============================================================
 
-export const generateShadeScale = (
-  baseColor: Color
-): Record<string, Color> => {
-  const lightnesses: Record<string, number> = {
-    '50': 97,
-    '100': 93,
-    '200': 85,
-    '300': 74,
-    '400': 62,
-    '500': 50,
-    '600': 40,
-    '700': 31,
-    '800': 23,
-    '900': 15,
-    '950': 9,
-  };
+/**
+ * نسبت کنتراست بین دو رنگ hex را محاسبه می‌کند
+ * از contrastEngine به عنوان منبع واحد حقیقت استفاده می‌کند
+ */
+export function getContrastRatio(hex1: string, hex2: string): number {
+  const color1 = createColor(hex1);
+  const color2 = createColor(hex2);
+  return engineGetContrastRatio(color1, color2);
+}
 
-  const result: Record<string, Color> = {};
-
-  for (const [key, lightness] of Object.entries(lightnesses)) {
-    const newHsl: HSL = {
-      h: baseColor.hsl.h,
-      s: Math.max(10, baseColor.hsl.s - Math.abs(lightness - 50) * 0.1),
-      l: lightness,
-    };
-    const rgb = hslToRgb(newHsl);
-    result[key] = createColor(rgbToHex(rgb));
-  }
-
-  return result;
-};
-
-// ============================================================
-// PERCEIVED BRIGHTNESS
-// ============================================================
-
-export const getPerceivedBrightness = (color: Color): number => {
-  const { r, g, b } = color.rgb;
-  return (r * 299 + g * 587 + b * 114) / 1000;
-};
-
-export const getTextColorForBackground = (bgColor: Color): '#FFFFFF' | '#000000' => {
-  return getPerceivedBrightness(bgColor) > 128 ? '#000000' : '#FFFFFF';
-};
-
-// ============================================================
-// COLOR VALIDATION
-// ============================================================
-
-export const isValidHex = (hex: string): boolean => {
-  return /^#?([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex);
-};
+/**
+ * سطح WCAG را بر اساس نسبت کنتراست برمی‌گرداند
+ *
+ * | نسبت   | سطح  | رنگ نمایشی                   |
+ * |--------|------|------------------------------|
+ * | ≥ 7    | AAA  | سبز تیره                     |
+ * | ≥ 4.5  | AA   | آبی                          |
+ * | ≥ 3    | AA*  | نارنجی (فقط متن بزرگ)        |
+ * | < 3    | Fail | قرمز                         |
+ */
+export function getWcagLevel(ratio: number): {
+  label: 'AAA' | 'AA' | 'AA*' | 'Fail';
+  pass:  boolean;
+  color: string;
+} {
+  if (ratio >= 7)   return { label: 'AAA',  pass: true,  color: 'hsl(142, 72%, 29%)' };
+  if (ratio >= 4.5) return { label: 'AA',   pass: true,  color: 'hsl(217, 91%, 40%)' };
+  if (ratio >= 3)   return { label: 'AA*',  pass: true,  color: 'hsl(38, 95%, 40%)'  };
+  return              { label: 'Fail', pass: false, color: 'hsl(0, 72%, 45%)'   };
+}

@@ -1,0 +1,37 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.status {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.pass {
+  color: #059669;
+  background: #d1fae5;
+}
+
+.fail {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.threshold {
+  font-size: 13px;
+  color: #666;
+  font-family: 'Monaco', 'Courier New', monospace;
+}

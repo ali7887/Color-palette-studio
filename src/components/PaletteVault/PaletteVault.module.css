@@ -1,13 +1,29 @@
-.placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 400px;
-  gap: var(--space-4);
-  color: var(--text-tertiary);
+/* src/components/PaletteVault/PaletteVault.module.css */
+.vault {
+  padding: 32px;
 }
 
-.placeholder h2 {
-  font-size: var(--text-2xl);
+.empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  padding: 24px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.colors {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
 }

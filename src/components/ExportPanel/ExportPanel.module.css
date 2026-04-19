@@ -1,13 +1,29 @@
-.placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 400px;
-  gap: var(--space-4);
-  color: var(--text-tertiary);
+/* src/components/ExportPanel/ExportPanel.module.css */
+.export {
+  padding: 32px;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
-.placeholder h2 {
-  font-size: var(--text-2xl);
+.formats {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.formats button {
+  padding: 12px 24px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.code {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 24px;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 24px 0;
 }
